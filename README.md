@@ -5,11 +5,9 @@ Copy the “Authentication” folder of our infrastructure to the main root of t
 ```csharp
 
 using Microsoft.AspNetCore.Http.Features;
-using PQPO.Authorization;
 using PQPO.Services;
 using PQPO.Services.Interfaces;
 using PQPO.UserAuthentication;
-using PQPO.UserLocalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
