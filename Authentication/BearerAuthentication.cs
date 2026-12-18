@@ -57,9 +57,11 @@ namespace Authentication.UserAuthentication
         }
         /// <summary>
         /// generates the token by retrieving its parameters from the appsettings.json configuration file
-        /// List<Claim> Claims - claims attributed to the user
-        /// int UserId - user identification id
         /// </summary>
+        /// <param name="Claims">user authorization claims</param>
+        /// <param name="context">current HttpContext</param>
+        /// <param name="sub">user identification</param>
+        /// <returns>the bearer token</returns>
         public static string Token(List<Claim> Claims, HttpContext context,string sub)
         {
             var builder = WebApplication.CreateBuilder();
@@ -74,12 +76,15 @@ namespace Authentication.UserAuthentication
         }
         /// <summary>
         /// generates a token using the following parameters
-        /// List<Claim> Claims - claims attributed to the user
-        /// string Issuer, string Audience to validate the token across multiple service platforms
-        /// int? ExpiresMinutes - validity in minutes of the token starting from the miment of its generation
-        /// string Key256 - 32-character sequence for generating the symmetric security key
-        /// int UserId - user identification id
         /// </summary>
+        /// <param name="Claims">user authorization claims</param>
+        /// <param name="context">current HttpContext</param>
+        /// <param name="Issuer">then token Issuer</param>
+        /// <param name="Audience">then token Audience</param>
+        /// <param name="ExpiresMinutes">token expiration in minutes</param>
+        /// <param name="Key256">private key</param>
+        /// <param name="sub">user identification</param>
+        /// <returns>the bearer token</returns>
         public static string Token(List<Claim> Claims,
                                    HttpContext context,
                                    string Issuer, 
