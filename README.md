@@ -50,6 +50,13 @@ app.Run();
 
 ```json
 {
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
   "LocalAuthentication": {
     "ExpireMinutesUserSessionTimeSpan": 30,
     "SlidingExpiration": true,
