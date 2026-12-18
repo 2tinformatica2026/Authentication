@@ -1,6 +1,8 @@
-Our infrastructure simplifies both the configuration of the authentication service and the subsequent configuration of user permissions “Authentication”.
-Start by installing the NuGet “Microsoft.AspNetCore.Authentication.JwtBearer 8 package.Max”. 
-Copy the “Authentication” folder of our infrastructure to the main root of the project and edit the file “Program.cs” as follows:
+Our infrastructure makes it easy to set up the authentication service both when it is local and when it is based on a Bearer jwt token from an external server identity service.  
+The solution require the Installation of NuGet package “Microsoft.AspNetCore.Authentication.JwtBearer 8.Max”.
+</br>
+
+
 
 ```csharp
 
