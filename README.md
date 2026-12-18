@@ -108,6 +108,7 @@ builder.Services.AddSwaggerGen(opt =>
 });
 
 builder.Configuration.AddJsonFile("system.json", optional: false, reloadOnChange: true);
+
 BearerAuthentication.AddAuthentication(builder);
 
 var app = builder.Build();
