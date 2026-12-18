@@ -5,8 +5,7 @@ Below is an example of configuring the Program.cs file for the two types of auth
 </br>
 </br>
 
-*** Local Authentication ***
-
+## Local Authentication
 
 ```csharp
 
