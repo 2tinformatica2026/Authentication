@@ -4,6 +4,7 @@ namespace Authentication.UserAuthentication
 {
     public class BearerAuthenticationConfig
     {
+        private const string settings_section_name = "BearerAuthentication";
         public string Key256 {  get; set; } = string.Empty;
         public int ExpiresMinutes { get; set; }
         public string Issuer {  get; set; } = string.Empty;
@@ -14,7 +15,7 @@ namespace Authentication.UserAuthentication
         public static BearerAuthenticationConfig fromJson(IConfiguration configuration)
         {
            var result = new BearerAuthenticationConfig();
-           configuration.GetSection("JwtConfig").Bind(result);
+           configuration.GetSection(settings_section_name).Bind(result);
            return result;
         }
     }
