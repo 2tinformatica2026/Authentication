@@ -10,8 +10,6 @@ Below is an example of configuring the Program.cs and appsettings.json files for
 ```csharp
 
 using Microsoft.AspNetCore.Http.Features;
-using PQPO.Services;
-using PQPO.Services.Interfaces;
 using PQPO.UserAuthentication;
 
 var builder = WebApplication.CreateBuilder(args);
