@@ -74,10 +74,7 @@ app.Run();
 ```csharp
 
 using Microsoft.OpenApi.Models;
-using UsersAuthenticationServices.Cors;
-using UsersAuthenticationServices.UserAuthentication;
-using UsersAuthenticationServices.UserAuthorization;
-using UsersAuthenticationServices.UserLocalization;
+using UsersAuthentication.LocalAuthentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
