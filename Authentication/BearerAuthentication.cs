@@ -4,7 +4,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace PQPO.UserAuthentication
+namespace Authentication.UserAuthentication
 {
     public class BearerAuthentication
     {
@@ -15,9 +15,14 @@ namespace PQPO.UserAuthentication
         public static void AddAuthentication(WebApplicationBuilder builder)
         {
             BearerAuthenticationConfig config = BearerAuthenticationConfig.fromJson(builder.Configuration);
-            AddAuthentication(builder, config.keyBytes(), config.Issuer, config.Audience);
+            AddAuthentication(builder, config.keyBytes(), config.Issuer, config.Audience, config.ValidateIssuer, config.ValidateAudience);
         }
-        public static void AddAuthentication(WebApplicationBuilder builder, byte[] keyBytes, string? Issuer, string? Audience)
+        public static void AddAuthentication(WebApplicationBuilder builder, 
+                                             byte[] keyBytes, 
+                                             string Issuer, 
+                                             string Audience,
+                                             bool ValidateIssuer,
+                                             bool ValidateAudience)
         {
             builder.Services.AddAuthentication(options =>
             {
@@ -36,8 +41,8 @@ namespace PQPO.UserAuthentication
                     ValidateLifetime = true,
                     ValidIssuer = Issuer,
                     ValidAudience = Audience,
-                    ValidateIssuer = !string.IsNullOrEmpty(Issuer),
-                    ValidateAudience = !string.IsNullOrEmpty(Audience),
+                    ValidateIssuer = ValidateIssuer,
+                    ValidateAudience = ValidateAudience,
                     ClockSkew = TimeSpan.Zero,
                 };
             });
@@ -61,10 +66,10 @@ namespace PQPO.UserAuthentication
             BearerAuthenticationConfig config = BearerAuthenticationConfig.fromJson(builder.Configuration);
             return Token(Claims, 
                          context, 
-                         config.Issuer==null?"": config.Issuer,
-                         config.Audience ==null?"":config.Audience,
-                         config.ExpiresMinutes ==null?null:config.ExpiresMinutes,
-                         config.Key256== null?"": config.Key256, 
+                         config.Issuer,
+                         config.Audience,
+                         config.ExpiresMinutes,
+                         config.Key256, 
                          sub);
         }
         /// <summary>
@@ -79,7 +84,7 @@ namespace PQPO.UserAuthentication
                                    HttpContext context,
                                    string Issuer, 
                                    string Audience, 
-                                   int? ExpiresMinutes,
+                                   int ExpiresMinutes,
                                    string Key256,
                                    string sub)
         {
@@ -90,10 +95,10 @@ namespace PQPO.UserAuthentication
             claims.AddClaim(new Claim("sub", sub));
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Issuer = Issuer == "" ? null: Issuer,
-                Audience = Audience == "" ? null: Audience,
+                Issuer = Issuer,
+                Audience = Audience,
                 Subject = claims,
-                Expires = ExpiresMinutes == null? null: DateTime.UtcNow.AddMinutes((int)ExpiresMinutes),
+                Expires = DateTime.UtcNow.AddMinutes(ExpiresMinutes),
                 SigningCredentials = new SigningCredentials(
                                      new SymmetricSecurityKey(keyBytes),
                                      SecurityAlgorithms.HmacSha256Signature)
