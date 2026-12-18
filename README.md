@@ -7,7 +7,6 @@ Below is an example of configuring the Program.cs and appsettings.json files for
 
 ## Local Authentication
 </br>
-</br>
 ### Program.cs
 
 ```csharp
