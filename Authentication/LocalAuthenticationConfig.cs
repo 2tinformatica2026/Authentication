@@ -2,6 +2,7 @@ namespace Authentication.UserAuthentication
 {
     public class LocalAuthenticationConfig
     {
+        private const string appsettings_section_name = "LocalAuthentication";
         public int ExpireMinutesUserSessionTimeSpan { get; set; }
         public bool SlidingExpiration { get; set; }
         private string? mvarLoginPath;
@@ -13,7 +14,7 @@ namespace Authentication.UserAuthentication
         public static LocalAuthenticationConfig fromJson(WebApplicationBuilder builder)
         {
             LocalAuthenticationConfig result = new LocalAuthenticationConfig();
-            builder.Configuration.GetSection("Authentication").Bind(result);
+            builder.Configuration.GetSection(appsettings_section_name).Bind(result);
             return result;
         }
     }
