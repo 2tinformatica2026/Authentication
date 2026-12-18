@@ -45,3 +45,18 @@ app.MapControllerRoute(
 app.Run();
 
 ```
+### appsettings.json
+
+```json
+{
+  "LocalAuthentication": {
+    "ExpireMinutesUserSessionTimeSpan": 30,
+    "SlidingExpiration": true,
+    "LoginPath": "/Home/Login",
+    "LogoutPath": "/Home/Login",
+    "AccessDeniedPath": "/Home/Index"
+  },
+}
+
+```
+
