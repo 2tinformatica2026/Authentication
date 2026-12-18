@@ -4,11 +4,11 @@ using Microsoft.Extensions.Options;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
-namespace PQPO.UserAuthentication
+namespace Authentication.UserAuthentication
 {
     public class LocalAuthentication
     {
-        private const string CookieTypeName = "UserSession";
+        private const string CookieTypeName = "user_session";
         private const string access_Bearer_token = "access_token";
         public static void AddAuthentication(WebApplicationBuilder builder)
         {
