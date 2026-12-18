@@ -1,4 +1,4 @@
-namespace PQPO.UserAuthentication
+namespace Authentication.UserAuthentication
 {
     public class LocalAuthenticationConfig
     {
