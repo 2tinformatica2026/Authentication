@@ -133,6 +133,13 @@ app.Run();
 
 ```json
 {
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
   "BearerAuthentication": {
     "key256": "aBuT=6789012345612345678901Hj@#U",
     "ExpiresMinutes": 60,
