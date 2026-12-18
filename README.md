@@ -1,7 +1,7 @@
 Our infrastructure makes it easy to set up the authentication service both when it is local and when it is based on a Bearer jwt token from an external Identity Service.  
 The solution require the Installation of NuGet package “Microsoft.AspNetCore.Authentication.JwtBearer 8.Max”.
 </br>
-Below is an example of configuring the Program.cs file for the two types of authentications.
+Below is an example of configuring the Program.cs and appsettings.json files for the two types of authentications.
 </br>
 </br>
 
