@@ -3,7 +3,6 @@ The solution require the Installation of NuGet package “Microsoft.AspNetCore.A
 </br>
 Below is an example of configuring the Program.cs and appsettings.json files for the two types of authentications.
 </br>
-</br>
 
 ## Local Authentication
 ### Program.cs
